@@ -1,7 +1,7 @@
 import type { Frecuencia } from '../types';
 
 export interface ErroresItem {
-  nombre?: string;
+  descripcion?: string;
   monto?: string;
 }
 
@@ -14,17 +14,17 @@ export function parseMonto(texto: string): number | null {
 }
 
 export function validarItem(
-  nombre: string,
+  descripcion: string,
   montoTexto: string,
   frecuencia: Frecuencia
 ): { errores: ErroresItem; monto: number | null } {
   const errores: ErroresItem = {};
-  const nombreLimpio = nombre.trim();
+  const descripcionLimpio = descripcion.trim();
 
-  if (!nombreLimpio) {
-    errores.nombre = 'Ponle un nombre al gasto.';
-  } else if (nombreLimpio.length > 40) {
-    errores.nombre = 'Máximo 40 caracteres.';
+  if (!descripcionLimpio) {
+    errores.descripcion = 'Ponle un descripcion al gasto.';
+  } else if (descripcionLimpio.length > 40) {
+    errores.descripcion = 'Máximo 40 caracteres.';
   }
 
   const monto = parseMonto(montoTexto);

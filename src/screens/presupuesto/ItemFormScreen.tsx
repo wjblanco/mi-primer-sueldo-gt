@@ -1,29 +1,26 @@
-import React, { useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import type { PresupuestoStackParamList } from '../../navigation/types';
-import type { Categoria, Frecuencia } from '../../types';
-import { usePresupuesto } from '../../context/PresupuestoContext';
-import { FACTORES_FRECUENCIA } from '../../constants/calculo';
-import { TEXTOS } from '../../constants/textos';
+import { useState } from 'react';
+import { Alert, ScrollView, StyleSheet, Text } from 'react-native';
 import {
   BotonPrincipal,
   BotonSecundario,
-  CampoTexto,
-  CampoMonto,
-  Chips,
-  NotaInformativa,
   CATEGORIA_LABEL,
   COLORS,
+  CampoMonto,
+  CampoTexto,
+  Chips,
   FONTS,
-  RADIUS,
+  NotaInformativa,
   SPACE,
-  formatQ,
+  formatQ
 } from '../../components/ui';
 import { ICONO_CATEGORIA, ICON_SIZE } from '../../components/ui/iconos';
-import { parseMonto, validarItem, formatMontoInput, type ErroresItem } from '../../utils/validaciones';
-import type { PresupuestoStackScreenProps } from '../../navigation/types';
+import { FACTORES_FRECUENCIA } from '../../constants/calculo';
+import { usePresupuesto } from '../../context/PresupuestoContext';
+import type { PresupuestoStackParamList, PresupuestoStackScreenProps } from '../../navigation/types';
+import type { Categoria, Frecuencia } from '../../types';
+import { formatMontoInput, parseMonto, validarItem, type ErroresItem } from '../../utils/validaciones';
 
 type Nav = NativeStackNavigationProp<PresupuestoStackParamList, 'ItemForm'>;
 
@@ -53,7 +50,7 @@ export default function ItemFormScreen({ route }: PresupuestoStackScreenProps<'I
   const itemExistente = itemId ? items.find((i) => i.id === itemId) : undefined;
   const modoEditar = !!itemExistente;
 
-  const [nombre, setNombre] = useState(itemExistente?.nombre ?? '');
+  const [descripcion, setDescripcion] = useState(itemExistente?.descripcion ?? '');
   const [montoTexto, setMontoTexto] = useState(
     itemExistente ? formatMontoInput(itemExistente.monto) : ''
   );
@@ -67,7 +64,7 @@ export default function ItemFormScreen({ route }: PresupuestoStackScreenProps<'I
   const equivalenteMensual = montoParsed ? montoParsed * FACTORES_FRECUENCIA[frecuencia] : 0;
 
   const onGuardar = () => {
-    const { errores: nuevosErrores, monto } = validarItem(nombre, montoTexto, frecuencia);
+    const { errores: nuevosErrores, monto } = validarItem(descripcion, montoTexto, frecuencia);
     if (Object.keys(nuevosErrores).length > 0 || monto === null) {
       setErrores(nuevosErrores);
       return;
@@ -75,9 +72,9 @@ export default function ItemFormScreen({ route }: PresupuestoStackScreenProps<'I
     setErrores({});
 
     if (modoEditar && itemId) {
-      editarItem(itemId, { nombre: nombre.trim(), monto, frecuencia, categoria });
+      editarItem(itemId, { descripcion: descripcion.trim(), monto, frecuencia, categoria });
     } else {
-      agregarItem({ nombre: nombre.trim(), monto, frecuencia, categoria });
+      agregarItem({ descripcion: descripcion.trim(), monto, frecuencia, categoria });
     }
     navigation.goBack();
   };
@@ -116,12 +113,12 @@ export default function ItemFormScreen({ route }: PresupuestoStackScreenProps<'I
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <CampoTexto
-        etiqueta="Nombre"
+        etiqueta="Descripción"
         placeholder="Ej.: Renta, almuerzo, pasajes…"
-        value={nombre}
-        onChangeText={setNombre}
+        value={descripcion}
+        onChangeText={setDescripcion}
         maxLength={40}
-        error={errores.nombre}
+        error={errores.descripcion}
       />
 
       <CampoMonto

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   BotonPrincipal,
   BotonSecundario,
@@ -8,7 +8,7 @@ import {
   RADIUS,
   SPACE,
 } from '../components/ui';
-import { ICONO_ACCION, ICON_SIZE } from '../components/ui/iconos';
+import { ICONO_ACCION } from '../components/ui/iconos';
 import { useReducirMovimiento } from '../hooks/useReducirMovimiento';
 
 interface Props {
@@ -31,7 +31,7 @@ const PASOS = [
   {
     titulo: 'Compara si facturas',
     texto:
-      'Si te ofrecen trabajar facturando, la app te dice cuánto deberías cobrar para tener un beneficio similar.',
+      'Si te ofrecen trabajar facturando, la app te dice cuánto deberías cobrar para tener un beneficio similar a la planilla.',
     icono: ICONO_ACCION.facturado,
   },
 ];

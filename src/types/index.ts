@@ -18,7 +18,7 @@ export type PerfilLaboral = 'desconocido' | 'si' | 'no';
 // ── Entidades del presupuesto ─────────────────────────────────────────
 export interface Item {
   id: string;
-  nombre: string;
+  descripcion: string;
   monto: number;
   frecuencia: Frecuencia;
   categoria: Categoria;
